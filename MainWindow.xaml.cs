@@ -23,6 +23,8 @@ namespace LoyalUp
         public MainWindow()
         {
             InitializeComponent();
+            Manager.MainFrame = MainFrame;
+            Manager.MainFrame.Navigate(new ListCompPage());
         }
     }
 }
