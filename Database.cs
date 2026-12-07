@@ -7,17 +7,25 @@ namespace LoyalUp
 {
     public class Database
     {
-        private static string dbPath = Path.Combine(
-            AppDomain.CurrentDomain.BaseDirectory,
-            "LoyaltyDB (1).db");
+        private static readonly string dbPath =
+            Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "LoyaltyDB.db"
+            );
 
-        private static string connectionString =
+        private static readonly string connectionString =
             $"Data Source={dbPath}";
 
         public static SqliteConnection GetConnection()
         {
+            if (!File.Exists(dbPath))
+            {
+                throw new FileNotFoundException(
+                    "База данных не найдена: " + dbPath
+                );
+            }
+
             return new SqliteConnection(connectionString);
         }
     }
 }
-

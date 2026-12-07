@@ -1,7 +1,6 @@
 ﻿
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -21,7 +20,9 @@ namespace LoyalUp
             UpdateCompanies();
         }
 
-        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void SearchBox_TextChanged(
+            object sender,
+            TextChangedEventArgs e)
         {
             UpdateCompanies();
         }
@@ -30,50 +31,83 @@ namespace LoyalUp
         {
             var list = new List<Company>();
 
-            using (var connection = Database.GetConnection())
+            try
             {
-                connection.Open();
-
-                string sql = @"
-                    SELECT company_id, name AS company_name, overall_rating
-                    FROM Companies
-                    WHERE LOWER(name) LIKE LOWER(@search)
-                    ORDER BY overall_rating DESC";
-
-                using (var command = new SqliteCommand(sql, connection))
+                using (var connection = Database.GetConnection())
                 {
-                    command.Parameters.AddWithValue(
-                        "@search", "%" + SearchBox.Text + "%");
+                    connection.Open();
 
-                    using (var reader = command.ExecuteReader())
+                    string sql = @"
+                        SELECT
+                            company_id,
+                            name,
+                            overall_rating
+                        FROM Companies
+                        WHERE LOWER(name) LIKE LOWER(@search)
+                        ORDER BY overall_rating DESC;
+                    ";
+
+                    using (var command =
+                        new SqliteCommand(sql, connection))
                     {
-                        while (reader.Read())
+                        string searchText = SearchBox.Text ?? "";
+
+                        command.Parameters.AddWithValue(
+                            "@search",
+                            "%" + searchText + "%"
+                        );
+
+                        using (var reader = command.ExecuteReader())
                         {
-                            string name = reader["company_name"].ToString();
-
-                            double rating = reader["overall_rating"] == DBNull.Value
-                                ? 0
-                                : Convert.ToDouble(reader["overall_rating"]);
-
-                            list.Add(new Company
+                            while (reader.Read())
                             {
-                                company_id = Convert.ToInt32(reader["company_id"]),
-                                name = name,
-                                overall_rating = rating,
-                                Initial = string.IsNullOrEmpty(name)
-                                    ? ""
-                                    : name.Substring(0, 1).ToUpper(),
-                                RatingText = rating.ToString("0.0")
-                            });
+                                string name =
+                                    reader["name"]?.ToString() ?? "";
+
+                                double rating =
+                                    reader["overall_rating"] == DBNull.Value
+                                    ? 0
+                                    : Convert.ToDouble(
+                                        reader["overall_rating"]
+                                    );
+
+                                list.Add(new Company
+                                {
+                                    company_id = Convert.ToInt32(
+                                        reader["company_id"]
+                                    ),
+
+                                    name = name,
+
+                                    overall_rating = rating,
+
+                                    Initial = string.IsNullOrEmpty(name)
+                                        ? ""
+                                        : name.Substring(0, 1).ToUpper(),
+
+                                    RatingText = rating.ToString("0.0")
+                                });
+                            }
                         }
                     }
                 }
-            }
 
-            CompListView.ItemsSource = list;
+                CompListView.ItemsSource = list;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Ошибка загрузки компаний:\n" + ex.Message,
+                    "Ошибка базы данных",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+            }
         }
 
-        private void HandleButton_Click(object sender, RoutedEventArgs e)
+        private void HandleButton_Click(
+            object sender,
+            RoutedEventArgs e)
         {
             _isOpen = !_isOpen;
 
@@ -81,25 +115,42 @@ namespace LoyalUp
             {
                 To = _isOpen ? 0 : PanelWidth,
                 Duration = TimeSpan.FromMilliseconds(250),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                EasingFunction = new CubicEase
+                {
+                    EasingMode = EasingMode.EaseOut
+                }
             };
 
-            DrawerTransform.BeginAnimation(TranslateTransform.XProperty, animation);
+            DrawerTransform.BeginAnimation(
+                TranslateTransform.XProperty,
+                animation
+            );
+
             HandleButton.Content = _isOpen ? ">" : "<";
         }
 
-        private void CompListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void CompListView_SelectionChanged(
+            object sender,
+            SelectionChangedEventArgs e)
         {
-
+            if (CompListView.SelectedItem is Company selectedCompany)
+            {
+                // Здесь можно открыть страницу компании
+                // selectedCompany.company_id содержит ID компании
+            }
         }
     }
 
     public class Company
     {
         public int company_id { get; set; }
+
         public string name { get; set; }
+
         public double overall_rating { get; set; }
+
         public string Initial { get; set; }
+
         public string RatingText { get; set; }
     }
 }
