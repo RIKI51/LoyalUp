@@ -1,3 +1,9 @@
 <Solution>
-  <Project Path="LoyalUp.csproj" Id="f205c5ac-cd76-46e9-94bd-c59a61491d6a" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="LoyalUp.csproj" Id="f205c5ac-cd76-46e9-94bd-c59a61491d6a">
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
 </Solution>

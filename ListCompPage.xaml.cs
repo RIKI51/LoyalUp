@@ -1,10 +1,12 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using Microsoft.Data.Sqlite;
 
 namespace LoyalUp
 {
@@ -26,11 +28,47 @@ namespace LoyalUp
 
         private void UpdateCompanies()
         {
-            var list = LoyaltyDBEntities.GetContext().Companies.ToList();
+            var list = new List<Company>();
 
-            list = list.Where(p => p.name.ToLower().Contains(SearchBox.Text.ToLower()))
-                       .OrderByDescending(p => p.overall_rating)
-                       .ToList();
+            using (var connection = Database.GetConnection())
+            {
+                connection.Open();
+
+                string sql = @"
+                    SELECT company_id, name AS company_name, overall_rating
+                    FROM Companies
+                    WHERE LOWER(name) LIKE LOWER(@search)
+                    ORDER BY overall_rating DESC";
+
+                using (var command = new SqliteCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue(
+                        "@search", "%" + SearchBox.Text + "%");
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            string name = reader["company_name"].ToString();
+
+                            double rating = reader["overall_rating"] == DBNull.Value
+                                ? 0
+                                : Convert.ToDouble(reader["overall_rating"]);
+
+                            list.Add(new Company
+                            {
+                                company_id = Convert.ToInt32(reader["company_id"]),
+                                name = name,
+                                overall_rating = rating,
+                                Initial = string.IsNullOrEmpty(name)
+                                    ? ""
+                                    : name.Substring(0, 1).ToUpper(),
+                                RatingText = rating.ToString("0.0")
+                            });
+                        }
+                    }
+                }
+            }
 
             CompListView.ItemsSource = list;
         }
@@ -54,5 +92,14 @@ namespace LoyalUp
         {
 
         }
+    }
+
+    public class Company
+    {
+        public int company_id { get; set; }
+        public string name { get; set; }
+        public double overall_rating { get; set; }
+        public string Initial { get; set; }
+        public string RatingText { get; set; }
     }
 }

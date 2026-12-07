@@ -22,12 +22,18 @@
 
             <TextBlock Text="Поиск" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Grid.Column="0" FontSize="25"/>
+
             <TextBox x:Name="SearchBox" HorizontalAlignment="Left" VerticalAlignment="Center"
-                     Grid.Column="1" Width="160" Height="34" FontSize="18" VerticalContentAlignment="Center" TextAlignment="Center"
+                     Grid.Column="1" Width="160" Height="34" FontSize="18"
+                     VerticalContentAlignment="Center" TextAlignment="Center"
                      TextChanged="SearchBox_TextChanged"/>
         </Grid>
 
-        <ListView Name="CompListView" Grid.Row="1" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="CompListView_SelectionChanged">
+        <ListView Name="CompListView" Grid.Row="1"
+                  HorizontalContentAlignment="Stretch"
+                  d:ItemsSource="{d:SampleData ItemCount=5}"
+                  SelectionChanged="CompListView_SelectionChanged">
+
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
                     <Setter Property="Margin" Value="0,0,0,2"/>
@@ -36,7 +42,9 @@
 
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="8" Height="120">
+                    <Border BorderBrush="Gray" BorderThickness="1"
+                            CornerRadius="4" Padding="8" Height="120">
+
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="110"/>
@@ -46,34 +54,44 @@
 
                             <Grid Width="100" Height="100">
                                 <Ellipse Fill="#FFE6EEF5" Stroke="Black" StrokeThickness="1"/>
+
                                 <TextBlock Text="{Binding Initial}" FontSize="22"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
                             </Grid>
-                            <TextBlock Grid.Column="1" Text="{Binding name}" FontSize="22"
-                                       VerticalAlignment="Center" Margin="8,0"/>
-                            <TextBlock Grid.Column="2" Text="{Binding RatingText}" FontSize="26"
-                                       VerticalAlignment="Center"/>
+
+                            <TextBlock Grid.Column="1" Text="{Binding name}"
+                                       FontSize="22" VerticalAlignment="Center"
+                                       Margin="8,0"/>
+
+                            <TextBlock Grid.Column="2" Text="{Binding RatingText}"
+                                       FontSize="26" VerticalAlignment="Center"/>
                         </Grid>
                     </Border>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
 
-        <Grid x:Name="Drawer" Grid.Row="0" Grid.RowSpan="2" Panel.ZIndex="10"
-              Width="280" HorizontalAlignment="Right">
+        <Grid x:Name="Drawer" Grid.Row="0" Grid.RowSpan="2"
+              Panel.ZIndex="10" Width="280"
+              HorizontalAlignment="Right">
+
             <Grid.RenderTransform>
                 <TranslateTransform x:Name="DrawerTransform" X="250"/>
             </Grid.RenderTransform>
+
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="30"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
             <Button Grid.Column="0" x:Name="HandleButton" Content="&lt;"
-                    Height="40" VerticalAlignment="Top" Margin="0,60,0,0"
-                    Click="HandleButton_Click"/>
+                    Height="40" VerticalAlignment="Top"
+                    Margin="0,60,0,0" Click="HandleButton_Click"/>
 
-            <Border Grid.Column="1" Background="White" BorderBrush="Black" BorderThickness="2">
+            <Border Grid.Column="1" Background="White"
+                    BorderBrush="Black" BorderThickness="2">
+
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -82,33 +100,48 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <ScrollViewer Grid.Row="0" Grid.RowSpan="3" VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer Grid.Row="0" Grid.RowSpan="3"
+                                  VerticalScrollBarVisibility="Auto">
+
                         <StackPanel>
-                            <Expander Header="Категории" FontSize="18" Margin="0,0,0,5">
+                            <Expander Header="Категории" FontSize="18"
+                                      Margin="0,0,0,5">
+
                                 <StackPanel Margin="15,5,0,5">
-                                    <TextBlock TextWrapping="Wrap" FontSize="14" Text="Здесь кнопки"/>
+                                    <TextBlock TextWrapping="Wrap"
+                                               FontSize="14"
+                                               Text="Здесь кнопки"/>
                                 </StackPanel>
                             </Expander>
 
                             <Expander Header="Техподдержка" FontSize="18">
-                                <TextBlock Margin="15,5,0,5" FontSize="14" TextWrapping="Wrap"
+                                <TextBlock Margin="15,5,0,5"
+                                           FontSize="14"
+                                           TextWrapping="Wrap"
                                            Text="информация о поддержке"/>
                             </Expander>
                         </StackPanel>
                     </ScrollViewer>
 
-                    <Border Grid.Row="3" BorderBrush="Black" BorderThickness="2" Padding="8">
+                    <Border Grid.Row="3" BorderBrush="Black"
+                            BorderThickness="2" Padding="8">
+
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Image Grid.Column="1" Width="40" Height="40"
-                                   Source="/Res/Снимок экрана (199).png"
-                                   HorizontalAlignment="Right" Stretch="Uniform"/>
-                            <TextBlock Grid.Column="0" Text="Информация" TextWrapping="Wrap"
-                                       VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            <Image Grid.Column="1" Width="70" Height="70"
+                                   Source="/Res/Лого v2.png"
+                                   HorizontalAlignment="Right"
+                                   Stretch="Uniform"/>
+
+                            <TextBlock Grid.Column="0"
+                                       Text="Информация"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Center"
+                                       Margin="10,0,0,0"/>
                         </Grid>
                     </Border>
                 </Grid>
