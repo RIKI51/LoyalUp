@@ -1,4 +1,5 @@
-﻿using Microsoft.Data.Sqlite;
+﻿
+using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -9,13 +10,12 @@ namespace LoyalUp
 {
     /// <summary>
     /// Страница репутации компании.
-    /// Использование: NavigationService.Navigate(new DataCompPage(companyId));
     /// </summary>
     public partial class DataCompPage : Page
     {
         private readonly int _companyId;
 
-        public DataCompPage() : this(1) { }   // чтобы работал дизайнер / старые вызовы
+        public DataCompPage() : this(1) { }
 
         public DataCompPage(int companyId)
         {
@@ -39,11 +39,11 @@ namespace LoyalUp
             catch (Exception ex)
             {
                 MessageBox.Show("Не удалось загрузить данные компании:\n" + ex.Message,
-                                "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
-        // ---------- Компания (шапка, описание, плюсы/минусы) ----------
+        // Компания
         private void LoadCompany(SqliteConnection conn)
         {
             using (var cmd = conn.CreateCommand())
@@ -90,10 +90,11 @@ namespace LoyalUp
             }
         }
 
-        // ---------- Программы лояльности ----------
+        // Программы лояльности
         private void LoadPrograms(SqliteConnection conn)
         {
             var list = new List<ProgramItem>();
+
             using (var cmd = conn.CreateCommand())
             {
                 cmd.CommandText = @"
@@ -122,10 +123,11 @@ namespace LoyalUp
             NoProgramsText.Visibility = list.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        // ---------- Комментарии ----------
+        // Комментарии
         private void LoadReviews(SqliteConnection conn)
         {
             var list = new List<ReviewItem>();
+
             using (var cmd = conn.CreateCommand())
             {
                 cmd.CommandText = @"
@@ -140,6 +142,7 @@ namespace LoyalUp
                     while (r.Read())
                     {
                         int rating = r.GetInt32(1);
+
                         list.Add(new ReviewItem
                         {
                             Author = Str(r, 0),
@@ -156,13 +159,12 @@ namespace LoyalUp
             NoReviewsText.Visibility = list.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        // ---------- Вспомогательное ----------
+        // Вспомогательные методы
         private static string Str(SqliteDataReader r, int i)
         {
             return r.IsDBNull(i) ? "" : r.GetString(i);
         }
 
-        /// <summary>Зелёный (≥7.5), жёлтый (≥5), красный (&lt;5), серый — нет оценки.</summary>
         private static Brush RatingBrushFor(double? rating)
         {
             if (rating == null) return new SolidColorBrush(Color.FromRgb(0x9C, 0xA3, 0xAF));
@@ -171,7 +173,7 @@ namespace LoyalUp
             return new SolidColorBrush(Color.FromRgb(0xDC, 0x26, 0x26));
         }
 
-        // ---------- Модели для привязки ----------
+        // Модели
         private class ProgramItem
         {
             public string ProgramName { get; set; }
