@@ -149,6 +149,11 @@ namespace LoyalUp
                 Manager.MainFrame.Navigate(new DataCompPage(selectedCompany.company_id));
             }
         }
+        private void TX_Button_Click(object sender, RoutedEventArgs e)
+        {
+            TX_Window window = new TX_Window();
+            window.Show();
+        }
     }
 
     public class Company

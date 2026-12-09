@@ -1,0 +1,98 @@
+﻿<Window x:Class="LoyalUp.TX_Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LoyalUp"
+        mc:Ignorable="d"
+        Title="Техническая поддержка"
+        Height="400" Width="650"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F4F6FA">
+
+    <Grid Margin="20">
+        <Border Background="White"
+                CornerRadius="12"
+                Padding="15">
+
+            <ListView BorderThickness="0" Background="White"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListViewItem IsHitTestVisible="False">
+                    <TextBlock Text="Техническая поддержка"
+                               FontSize="23"
+                               FontWeight="Bold"
+                               Foreground="#263B60"
+                               TextAlignment="Center"
+                               HorizontalAlignment="Center"
+                               Margin="0,5,0,10"/>
+                </ListViewItem>
+
+                <ListViewItem IsHitTestVisible="False">
+                    <TextBlock Text="Возникли вопросы или проблемы при работе с программой?"
+                               FontSize="14"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               Foreground="#555555"
+                               Margin="0,5,0,5"/>
+                </ListViewItem>
+
+                <ListViewItem IsHitTestVisible="False">
+                    <TextBlock Text="Напишите нам на электронную почту. Мы постараемся помочь вам в кратчайшие сроки."
+                               FontSize="13"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               Foreground="#777777"
+                               Margin="0,5,0,15"/>
+                </ListViewItem>
+
+                <ListViewItem IsHitTestVisible="False">
+                    <TextBlock Text="Наша электронная почта:"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="#263B60"
+                               Margin="0,5,0,5"/>
+                </ListViewItem>
+
+                <ListViewItem IsHitTestVisible="False">
+                    <Border Background="#EEF2F8"
+                            CornerRadius="7"
+                            Padding="12"
+                            Margin="0,0,0,10">
+                        <TextBlock Text="support@example.com"
+                                   FontSize="16"
+                                   Foreground="#315EBD"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+                </ListViewItem>
+
+                <ListViewItem IsHitTestVisible="False">
+                    <TextBlock Text="В письме укажите:"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="#263B60"
+                               Margin="0,5,0,5"/>
+                </ListViewItem>
+
+                <ListViewItem IsHitTestVisible="False">
+                    <TextBlock Text="• ФИО&#10;• Тему обращения&#10;• Описание проблемы&#10;• Скриншот ошибки (при наличии)"
+                               FontSize="13"
+                               Foreground="#555555"
+                               LineHeight="23"
+                               Margin="5,0,0,10"/>
+                </ListViewItem>
+
+                <ListViewItem IsHitTestVisible="False">
+                    <TextBlock Text="Спасибо за использование LoyalUp!"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="#315EBD"
+                               HorizontalAlignment="Center"
+                               Margin="0,10,0,5"/>
+                </ListViewItem>
+
+            </ListView>
+        </Border>
+    </Grid>
+</Window>

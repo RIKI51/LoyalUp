@@ -109,6 +109,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="TX_Window.xaml.cs">
+      <DependentUpon>TX_Window.xaml</DependentUpon>
+    </Compile>
     <Page Include="DataCompPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -136,6 +139,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="TX_Window.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Manager.cs" />
@@ -157,10 +164,10 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-	  <Content Include="packages\SQLitePCLRaw.lib.e_sqlite3.2.1.14\runtimes\win-x86\native\e_sqlite3.dll" Condition="'$(Platform)' == 'AnyCPU' or '$(Platform)' == 'x86'">
-		  <Link>e_sqlite3.dll</Link>
-		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </Content>
+    <Content Include="packages\SQLitePCLRaw.lib.e_sqlite3.2.1.14\runtimes\win-x86\native\e_sqlite3.dll" Condition="'$(Platform)' == 'AnyCPU' or '$(Platform)' == 'x86'">
+      <Link>e_sqlite3.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="packages\SQLitePCLRaw.lib.e_sqlite3.2.1.14\runtimes\win-x64\native\e_sqlite3.dll" Condition="'$(Platform)' == 'x64'">
       <Link>e_sqlite3.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
