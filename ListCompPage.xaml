@@ -9,12 +9,20 @@
       FontFamily="Comic Sans MS"
       Title="ListCompPage">
 
-    <Grid Background="White">
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F5F0FF" Offset="0"/>
+                <GradientStop Color="#BDEAF5" Offset="0.5"/>
+                <GradientStop Color="#75DCCF" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
         <Grid.RowDefinitions>
             <RowDefinition Height="70"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-
+        
         <!-- Поиск -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
@@ -72,12 +80,41 @@
 
         <!-- Список компаний -->
         <ListView Name="CompListView" Grid.Row="1"
-                  Background="White"
-                  BorderThickness="0"
-                  HorizontalContentAlignment="Stretch"
-                  d:ItemsSource="{d:SampleData ItemCount=5}"
-                  SelectionChanged="CompListView_SelectionChanged">
+          Background="Transparent"
+          BorderThickness="0"
+          Margin="90,10,90,10"
+          HorizontalContentAlignment="Stretch"
+          d:ItemsSource="{d:SampleData ItemCount=5}"
+          SelectionChanged="CompListView_SelectionChanged">
 
+            <ListView.Resources>
+                <Style TargetType="{x:Type ScrollBar}">
+                    <Setter Property="Width" Value="8"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Template">
+                    
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type ScrollBar}">
+                                <Grid Background="Transparent">
+                                    <Track x:Name="PART_Track"
+                               IsDirectionReversed="True">
+                                        <Track.Thumb>
+                                            <Thumb>
+                                                <Thumb.Template>
+                                                    <ControlTemplate TargetType="Thumb">
+                                                        <Border Background="#65CFC3" CornerRadius="4" Margin="5,1,1,1"/>
+                                                    </ControlTemplate>
+                                                </Thumb.Template>
+                                            </Thumb>
+                                        </Track.Thumb>
+                                    </Track>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListView.Resources>
+            
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
                     <Setter Property="Margin" Value="0,0,0,2"/>
