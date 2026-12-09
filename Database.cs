@@ -7,6 +7,11 @@ namespace LoyalUp
 {
     public class Database
     {
+        static Database()
+        {
+            SQLitePCL.Batteries_V2.Init();
+        }
+
         private static readonly string dbPath =
             Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
