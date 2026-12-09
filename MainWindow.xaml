@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LoyalUp"
         mc:Ignorable="d"
+        FontFamily="Comic Sans MS"
         Title="MainWindow" Height="450" Width="800" Icon="/Res/Лого v2.png">
     <Grid>
         <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden"/>

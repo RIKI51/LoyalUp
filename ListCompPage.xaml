@@ -6,30 +6,74 @@
       xmlns:local="clr-namespace:LoyalUp"
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800"
+      FontFamily="Comic Sans MS"
       Title="ListCompPage">
 
-    <Grid>
+    <Grid Background="White">
         <Grid.RowDefinitions>
             <RowDefinition Height="70"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <!-- Поиск -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <TextBlock Text="Поиск" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Grid.Column="0" FontSize="25"/>
+            <Border Grid.Column="0" Grid.ColumnSpan="2"
+                    Width="300" Height="48"
+                    CornerRadius="24"
+                    BorderBrush="Black"
+                    BorderThickness="1.5"
+                    Padding="12,4"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
 
-            <TextBox x:Name="SearchBox" HorizontalAlignment="Left" VerticalAlignment="Center"
-                     Grid.Column="1" Width="160" Height="34" FontSize="18"
-                     VerticalContentAlignment="Center" TextAlignment="Center"
-                     TextChanged="SearchBox_TextChanged"/>
+                <Grid>
+                    <TextBox x:Name="SearchBox"
+                             FontSize="20"
+                             Foreground="#101B35"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Padding="5,0,35,0"
+                             VerticalContentAlignment="Center"
+                             TextChanged="SearchBox_TextChanged"/>
+
+                    <TextBlock Text="Поиск"
+                               FontSize="20"
+                               Foreground="#101B35"
+                               VerticalAlignment="Center"
+                               Margin="5,0,35,0"
+                               IsHitTestVisible="False">
+
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <TextBlock Text="⌕"
+                               FontSize="32"
+                               Foreground="#101B35"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False"/>
+                </Grid>
+            </Border>
         </Grid>
 
+        <!-- Список компаний -->
         <ListView Name="CompListView" Grid.Row="1"
+                  Background="White"
+                  BorderThickness="0"
                   HorizontalContentAlignment="Stretch"
                   d:ItemsSource="{d:SampleData ItemCount=5}"
                   SelectionChanged="CompListView_SelectionChanged">
@@ -37,41 +81,95 @@
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
                     <Setter Property="Margin" Value="0,0,0,2"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="BorderThickness" Value="0"/>
                 </Style>
             </ListView.ItemContainerStyle>
 
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderBrush="Gray" BorderThickness="1"
-                            CornerRadius="4" Padding="8" Height="120">
+
+                    <Border Background="White"
+                            BorderBrush="#D1D5DB"
+                            BorderThickness="1"
+                            CornerRadius="20"
+                            Padding="15"
+                            Height="135"
+                            Margin="0,0,0,8">
 
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="105"/>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
-                            <Grid Width="100" Height="100">
-                                <Ellipse Fill="#FFE6EEF5" Stroke="Black" StrokeThickness="1"/>
+                            <!-- Аватар -->
+                            <Border Grid.Column="0"
+                                    Width="103"
+                                    Height="103"
+                                    CornerRadius="16"
+                                    Background="#E6EEF5"
+                                    VerticalAlignment="Center">
 
-                                <TextBlock Text="{Binding Initial}" FontSize="22"
+                                <TextBlock Text="{Binding Initial}"
+                                           FontSize="38"
+                                           FontWeight="Bold"
+                                           Foreground="#17212B"
                                            HorizontalAlignment="Center"
                                            VerticalAlignment="Center"/>
-                            </Grid>
+                            </Border>
 
-                            <TextBlock Grid.Column="1" Text="{Binding name}"
-                                       FontSize="22" VerticalAlignment="Center"
-                                       Margin="8,0"/>
+                            <!-- Название и категория -->
+                            <StackPanel Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Margin="12,0,0,0">
 
-                            <TextBlock Grid.Column="2" Text="{Binding RatingText}"
-                                       FontSize="26" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding name}"
+                                           FontSize="19"
+                                           FontWeight="Bold"
+                                           Foreground="#171717"/>
+
+                                <TextBlock Text="{Binding Category}"
+                                           FontSize="15"
+                                           FontWeight="Medium"
+                                           Foreground="#6B7280"
+                                           Margin="0,9,0,0"/>
+                            </StackPanel>
+
+                            <!-- Рейтинг и размер -->
+                            <StackPanel Grid.Column="2"
+                                        VerticalAlignment="Center"
+                                        HorizontalAlignment="Right">
+
+                                <Border Background="#E6F5ED"
+                                        CornerRadius="15"
+                                        Padding="10,5"
+                                        HorizontalAlignment="Right">
+
+                                    <TextBlock Text="{Binding RatingText, StringFormat={}{0}/10}"
+                                               FontSize="15"
+                                               FontWeight="Bold"
+                                               Foreground="#087F50"/>
+                                </Border>
+
+                                <TextBlock Text="{Binding SizeText}"
+                                           FontSize="14"
+                                           Foreground="#6B7280"
+                                           HorizontalAlignment="Right"
+                                           Margin="0,8,0,0"/>
+                            </StackPanel>
+
                         </Grid>
                     </Border>
+
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
 
+        <!-- Выдвижная панель -->
         <Grid x:Name="Drawer" Grid.Row="0" Grid.RowSpan="2"
               Panel.ZIndex="10" Width="280"
               HorizontalAlignment="Right">

@@ -39,12 +39,16 @@ namespace LoyalUp
 
                     string sql = @"
                         SELECT
-                            company_id,
-                            name,
-                            overall_rating
-                        FROM Companies
-                        WHERE LOWER(name) LIKE LOWER(@search)
-                        ORDER BY overall_rating DESC;
+                            c.company_id,
+                            c.name,
+                            c.overall_rating,
+                            c.size_class,
+                            cat.name AS Category
+                        FROM Companies c
+                        LEFT JOIN Categories cat
+                            ON c.category_id = cat.category_id
+                        WHERE LOWER(c.name) LIKE LOWER(@search)
+                        ORDER BY c.overall_rating DESC;
                     ";
 
                     using (var command =
@@ -85,7 +89,15 @@ namespace LoyalUp
                                         ? ""
                                         : name.Substring(0, 1).ToUpper(),
 
-                                    RatingText = rating.ToString("0.0")
+                                    RatingText = rating.ToString("0.0"),
+
+                                    Category = reader["Category"] == DBNull.Value
+                                        ? ""
+                                        : reader["Category"].ToString(),
+
+                                    SizeText = reader["size_class"] == DBNull.Value
+                                        ? ""
+                                        : reader["size_class"].ToString()
                                 });
                             }
                         }
@@ -152,5 +164,9 @@ namespace LoyalUp
         public string Initial { get; set; }
 
         public string RatingText { get; set; }
+
+        public string Category { get; set; }
+
+        public string SizeText { get; set; }
     }
 }
