@@ -5,10 +5,209 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:LoyalUp"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="DataCompPage">
+      d:DesignHeight="700" d:DesignWidth="800"
+      Title="DataCompPage"
+      Background="#F5F6FA"
+      FontFamily="Comic Sans MS">
 
-    <Grid>
-        
-    </Grid>
+    <Page.Resources>
+        <!-- Кнопка назад -->
+        <Style x:Key="BackButton" TargetType="Button">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="#5146E5"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="#FFFFFF" BorderBrush="#E5E7EB"
+                        BorderThickness="1" CornerRadius="12" Padding="18,10">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M16,6 L1,6 M6,1 L1,6 L6,11"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}"
+                              StrokeThickness="2.2"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round"
+                              Width="17" Height="12" Margin="0,0,10,0"
+                              VerticalAlignment="Center"/>
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F0EFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#E4E2FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Заголовок раздела -->
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#1F2937"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <!-- Обычный текст -->
+        <Style x:Key="BodyText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#374151"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="20"/>
+        </Style>
+        <!-- Карточка раздела -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+
+            <!-- ===== ШАПКА: Лого | Название полное + Рейтинг ===== -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Лого (в БД нет поля с картинкой — показываем первую букву) -->
+                <Border Grid.Column="0" Width="110" Height="110" CornerRadius="12"
+                        Background="#4F46E5" Margin="0,0,16,0">
+                    <TextBlock x:Name="LogoText" Text="?" FontSize="48" FontWeight="Bold"
+                               Foreground="White" HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0" Padding="20,14">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="FullNameText" Text="Название полное"
+                                   FontSize="24" FontWeight="Bold" Foreground="#111827"
+                                   TextWrapping="Wrap"/>
+                        <TextBlock x:Name="CategoryText" Text="Категория"
+                                   FontSize="13" Foreground="#6B7280" Margin="0,2,0,10"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border x:Name="RatingBadge" CornerRadius="14" Padding="14,4"
+                                    Background="#9CA3AF">
+                                <TextBlock x:Name="RatingText" Text="0/10" FontSize="16"
+                                           FontWeight="Bold" Foreground="White"/>
+                            </Border>
+                            <TextBlock x:Name="SizeText" Text="" FontSize="13" Foreground="#6B7280"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Button Content="Назад" Click="Btn_Click" Style="{StaticResource BackButton}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,70,10,0"/>
+            </Grid>
+
+            <!-- ===== ОПИСАНИЕ ===== -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Описание" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock x:Name="DescriptionText" Style="{StaticResource BodyText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== ПЛЮСЫ И МИНУСЫ ===== -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Плюсы и минусы" Style="{StaticResource SectionTitle}"/>
+                    <StackPanel>
+                        <Border Background="#ECFDF5" CornerRadius="6" Padding="14" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="＋ Плюсы" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="#047857" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="ProsText" Style="{StaticResource BodyText}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FEF2F2" CornerRadius="6" Padding="14">
+                            <StackPanel>
+                                <TextBlock Text="－ Минусы" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="#B91C1C" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="ConsText" Style="{StaticResource BodyText}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== УСЛУГИ ЛОЯЛЬНОСТИ ===== -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Услуги лояльности" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock x:Name="NoProgramsText" Text="Программ лояльности пока нет."
+                               Style="{StaticResource BodyText}" Visibility="Collapsed"/>
+                    <ItemsControl x:Name="ProgramsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1"
+                                        CornerRadius="6" Padding="14" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding ProgramName}" FontSize="16"
+                                                   FontWeight="SemiBold" Foreground="#4F46E5"/>
+                                        <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyText}">
+                                            <Run Text="Условия: " FontWeight="SemiBold"/>
+                                            <Run Text="{Binding Conditions, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyText}">
+                                            <Run Text="Выгода: " FontWeight="SemiBold"/>
+                                            <Run Text="{Binding Benefit, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding SourceChecked}" Margin="0,8,0,0"
+                                                   FontSize="12" Foreground="#9CA3AF"
+                                                   TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== КОММЕНТАРИИ О НИХ ===== -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock x:Name="ReviewsTitle" Text="Комментарии"
+                               Style="{StaticResource SectionTitle}"/>
+                    <TextBlock x:Name="NoReviewsText" Text="Отзывов пока нет."
+                               Style="{StaticResource BodyText}" Visibility="Collapsed"/>
+                    <ItemsControl x:Name="ReviewsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#E5E7EB" BorderThickness="0,0,0,1"
+                                        Padding="0,10,0,12">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right"
+                                                       Text="{Binding RatingText}"
+                                                       FontWeight="Bold" FontSize="14"
+                                                       Foreground="{Binding RatingBrush}"/>
+                                            <TextBlock Text="{Binding Author}" FontWeight="SemiBold"
+                                                       FontSize="14" Foreground="#111827"/>
+                                        </DockPanel>
+                                        <TextBlock Text="{Binding ReviewText}" Margin="0,4,0,0"
+                                                   Style="{StaticResource BodyText}"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
 </Page>

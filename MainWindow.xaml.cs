@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Microsoft.Data.Sqlite;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,7 +14,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using Microsoft.Data.Sqlite;
 
 namespace LoyalUp
 {
@@ -25,7 +26,8 @@ namespace LoyalUp
         {
             InitializeComponent();
             Manager.MainFrame = MainFrame;
-            Manager.MainFrame.Navigate(new ListCompPage());
+            Manager.MainFrame.Navigate(new DataCompPage(1));
+            //Manager.MainFrame.Navigate(new ListCompPage());
         }
     }
 }

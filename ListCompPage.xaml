@@ -249,12 +249,7 @@
                                 </StackPanel>
                             </Expander>
 
-                            <Expander Header="Техподдержка" FontSize="18">
-                                <TextBlock Margin="15,5,0,5"
-                                           FontSize="14"
-                                           TextWrapping="Wrap"
-                                           Text="информация о поддержке"/>
-                            </Expander>
+                            <Button Content="Техническая поддержка"  FontSize="18" Margin="0,0,0,5"   ></Button>
                         </StackPanel>
                     </ScrollViewer>
 
