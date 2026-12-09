@@ -1,11 +1,12 @@
 ﻿
+using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using Microsoft.Data.Sqlite;
 
 namespace LoyalUp
 {
@@ -141,14 +142,11 @@ namespace LoyalUp
             HandleButton.Content = _isOpen ? ">" : "<";
         }
 
-        private void CompListView_SelectionChanged(
-            object sender,
-            SelectionChangedEventArgs e)
+        private void CompListView_SelectionChanged(object sender,SelectionChangedEventArgs e)
         {
             if (CompListView.SelectedItem is Company selectedCompany)
             {
-                // Здесь можно открыть страницу компании
-                // selectedCompany.company_id содержит ID компании
+                Manager.MainFrame.Navigate(new DataCompPage(selectedCompany.company_id));
             }
         }
     }
