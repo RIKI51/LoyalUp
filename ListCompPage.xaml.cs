@@ -98,7 +98,10 @@ namespace LoyalUp
 
                                     SizeText = reader["size_class"] == DBNull.Value
                                         ? ""
-                                        : reader["size_class"].ToString()
+                                        : reader["size_class"].ToString(),
+
+                                    LogoPath = $"/Res/Логотипы/{Convert.ToInt32(reader["company_id"])}.png"
+
                                 });
                             }
                         }
@@ -171,5 +174,6 @@ namespace LoyalUp
         public string Category { get; set; }
 
         public string SizeText { get; set; }
+        public string LogoPath { get; set; }
     }
 }
