@@ -8,9 +8,17 @@
         Title="Техническая поддержка"
         Height="400" Width="650"
         WindowStartupLocation="CenterScreen"
-        ResizeMode="NoResize"
-        Background="#F4F6FA">
+        ResizeMode="NoResize">
 
+
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F5F0FF" Offset="0"/>
+            <GradientStop Color="#BDEAF5" Offset="0.5"/>
+            <GradientStop Color="#75DCCF" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    
     <Grid Margin="20">
         <Border Background="White"
                 CornerRadius="12"
