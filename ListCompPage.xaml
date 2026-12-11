@@ -215,11 +215,11 @@
 
         <!-- Выдвижная панель -->
         <Grid x:Name="Drawer" Grid.Row="0" Grid.RowSpan="2"
-              Panel.ZIndex="10" Width="280"
+              Panel.ZIndex="10" Width="330"
               HorizontalAlignment="Right">
 
             <Grid.RenderTransform>
-                <TranslateTransform x:Name="DrawerTransform" X="250"/>
+                <TranslateTransform x:Name="DrawerTransform" X="300"/>
             </Grid.RenderTransform>
 
             <Grid.ColumnDefinitions>
@@ -227,58 +227,108 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
+            <Grid.Resources>
+
+                <Style x:Key="DrawerButtonStyle" TargetType="Button">
+                    <Setter Property="Background" Value="#E5F7F5"/>
+                    <Setter Property="Foreground" Value="#174E4A"/>
+                    <Setter Property="BorderBrush" Value="#C5E9E5"/>
+                    <Setter Property="BorderThickness" Value="1"/>
+                    <Setter Property="FontSize" Value="15"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Padding" Value="12"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="13"
+                                Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                                </Border>
+
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#CFF2ED"/>
+                                    </Trigger>
+
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#B7E9E2"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Grid.Resources>
+
             <Button Grid.Column="0" x:Name="HandleButton" Content="&lt;"
-                    Height="40" VerticalAlignment="Top"
-                    Margin="0,60,0,0" Click="HandleButton_Click"/>
+                    Height="42" Width="30" FontSize="25"  VerticalAlignment="Top"
+                    Margin="0,60,0,0" Click="HandleButton_Click" Foreground="#176D69" Background="#BDEFE9" BorderThickness="0"/>
 
-            <Border Grid.Column="1" Background="White"
-                    BorderBrush="Black" BorderThickness="2">
+            <Border Grid.Column="1" BorderBrush="#DCE8E8" BorderThickness="1" 
+                    Background="#F8FAFC" CornerRadius="22"  Padding="13">
 
+                <Border.Effect>
+                    <DropShadowEffect Color="#526B70" BlurRadius="18" ShadowDepth="2" Opacity="0.18"/>
+                </Border.Effect>
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
+                    <!-- Содержимое выдвижной панели -->
                     <ScrollViewer Grid.Row="0" Grid.RowSpan="3"
                                   VerticalScrollBarVisibility="Auto">
 
                         <StackPanel>
-                            <Expander Header="Категории" FontSize="18"
-                                      Margin="0,0,0,5">
+                            <Expander Header="Категории" FontSize="18" FontWeight="SemiBold" Foreground="#183D40"
+                                      IsExpanded="True" Margin="2,5,2,12">
 
-                                <StackPanel Margin="15,5,0,5">
-                                    <TextBlock TextWrapping="Wrap"
-                                               FontSize="14"
-                                               Text="Здесь кнопки"/>
+                                <StackPanel Margin="0,8,0,0">
+                                    <Border Background="#E0F7F3" CornerRadius="12" Padding="12" Margin="0,0,0,7">
+                                        <TextBlock TextWrapping="Wrap" FontSize="14" Text="Здесь кнопки" Foreground="#276A66"/>
+                                    </Border>
+                                    
                                 </StackPanel>
                             </Expander>
 
-                            <Button Content="Техническая поддержка" Click="TX_Button_Click" FontSize="18" Margin="0,0,0,5"></Button>
+                            <Button Content="Техническая поддержка" Click="TX_Button_Click" FontSize="18" Margin="0,5,0,5"
+                                    Style="{StaticResource DrawerButtonStyle}"></Button>
+                            
                         </StackPanel>
                     </ScrollViewer>
 
-                    <Border Grid.Row="3" BorderBrush="Black"
-                            BorderThickness="2" Padding="8">
+                    <Border Grid.Row="3" BorderBrush="#DCE8E8" Background="White"
+                            BorderThickness="1" Padding="10" CornerRadius="16" Margin="0,12,0,2">
 
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
-                            <Image Grid.Column="1" Width="70" Height="70"
-                                   Source="/Res/Лого v2.png"
-                                   HorizontalAlignment="Right"
-                                   Stretch="Uniform"/>
+                            <TextBlock Grid.Column="0" Text="Информация&#10;о компании" TextWrapping="Wrap" VerticalAlignment="Center"
+                                       FontSize="15" FontWeight="SemiBold" Foreground="#263B3D"  Margin="5,0,5,0"/>
 
-                            <TextBlock Grid.Column="0"
-                                       Text="Информация"
-                                       TextWrapping="Wrap"
-                                       VerticalAlignment="Center"
-                                       Margin="10,0,0,0"/>
+                            <Image Grid.Column="1" Width="65" Height="65" 
+                                   Margin="5,0"
+                                   Source="/Res/Лого v2.png"
+                                   VerticalAlignment="Center"
+                                   Stretch="Uniform"/>
+                            <TextBlock Grid.Column="2" Text=">" VerticalAlignment="Center"
+                                       FontSize="30" FontWeight="SemiBold" Foreground="#238D86" Margin="5,0,2,0"/>
                         </Grid>
                     </Border>
                 </Grid>

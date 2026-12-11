@@ -12,8 +12,8 @@ namespace LoyalUp
 {
     public partial class ListCompPage : Page
     {
-        private bool _isOpen = false;
-        private const double PanelWidth = 250;
+        private bool _isOpen = true;
+        private const double PanelWidth = 300;
 
         public ListCompPage()
         {
