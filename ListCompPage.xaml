@@ -301,7 +301,7 @@
 
                                 <StackPanel Margin="0,8,0,0">
                                     <Border Background="#E0F7F3" CornerRadius="12" Padding="12" Margin="0,0,0,7">
-                                        <TextBlock TextWrapping="Wrap" FontSize="14" Text="Здесь кнопки" Foreground="#276A66"/>
+                                        <StackPanel x:Name="CategoryButtonsPanel" Margin="0,8,0,5"/>
                                     </Border>
 
                                 </StackPanel>

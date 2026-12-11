@@ -14,20 +14,109 @@ namespace LoyalUp
     {
         private bool _isOpen = true;
         private const double PanelWidth = 300;
-
+        private int? _selectedCategoryId = null;
         public ListCompPage()
         {
             InitializeComponent();
+
+            LoadCategories();
             UpdateCompanies();
         }
 
-        private void SearchBox_TextChanged(
-            object sender,
-            TextChangedEventArgs e)
+
+        private void SearchBox_TextChanged(object sender,TextChangedEventArgs e)
         {
             UpdateCompanies();
         }
+        private readonly List<CompanyCategory> _categories = new List<CompanyCategory>();
 
+        private void LoadCategories()
+        {
+            _categories.Clear();
+
+            try
+            {
+                using (var connection = Database.GetConnection())
+                {
+                    connection.Open();
+
+                    string sql = @"
+                SELECT category_id, name
+                FROM Categories
+                ORDER BY name;
+            ";
+
+                    using (var command = new SqliteCommand(sql, connection))
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            _categories.Add(new CompanyCategory
+                            {
+                                CategoryId = Convert.ToInt32(reader["category_id"]),
+                                Name = reader["name"].ToString()
+                            });
+                        }
+                    }
+                }
+
+                BuildCategoryButtons();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Ошибка загрузки категорий:\n" + ex.Message,
+                    "Ошибка базы данных",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+            }
+        }
+        private void BuildCategoryButtons()
+        {
+            CategoryButtonsPanel.Children.Clear();
+
+            AddCategoryButton("Все компании", null);
+
+            foreach (var category in _categories)
+            {
+                AddCategoryButton(category.Name, category.CategoryId);
+            }
+        }
+
+        private void AddCategoryButton(string name, int? categoryId)
+        {
+            Button button = new Button
+            {
+                Content = name,
+                Tag = categoryId,
+                Style = (Style)Drawer.Resources["DrawerButtonStyle"],
+                HorizontalContentAlignment = HorizontalAlignment.Left,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                Margin = new Thickness(0, 0, 0, 7),
+                Padding = new Thickness(12, 10, 12, 10),
+                Background = _selectedCategoryId == categoryId
+                    ? new SolidColorBrush(Color.FromRgb(189, 239, 233))
+                    : Brushes.White
+            };
+
+            button.Click += CategoryButton_Click;
+
+            CategoryButtonsPanel.Children.Add(button);
+        }
+
+        private void CategoryButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button)
+            {
+                _selectedCategoryId = button.Tag == null
+                    ? (int?)null
+                    : Convert.ToInt32(button.Tag);
+
+                BuildCategoryButtons();
+                UpdateCompanies();
+            }
+        }
         private void UpdateCompanies()
         {
             var list = new List<Company>();
@@ -49,6 +138,7 @@ namespace LoyalUp
                         LEFT JOIN Categories cat
                             ON c.category_id = cat.category_id
                         WHERE LOWER(c.name) LIKE LOWER(@search)
+                            AND (@categoryId IS NULL OR c.category_id = @categoryId)
                         ORDER BY c.overall_rating DESC;
                     ";
 
@@ -57,10 +147,9 @@ namespace LoyalUp
                     {
                         string searchText = SearchBox.Text ?? "";
 
-                        command.Parameters.AddWithValue(
-                            "@search",
-                            "%" + searchText + "%"
+                        command.Parameters.AddWithValue("@search", "%" + searchText + "%"
                         );
+                            command.Parameters.AddWithValue("@categoryId", (object)_selectedCategoryId ?? DBNull.Value); 
 
                         using (var reader = command.ExecuteReader())
                         {
@@ -175,5 +264,11 @@ namespace LoyalUp
 
         public string SizeText { get; set; }
         public string LogoPath { get; set; }
+
+    }
+    public class CompanyCategory
+    {
+        public int CategoryId { get; set; }
+        public string Name { get; set; }
     }
 }
