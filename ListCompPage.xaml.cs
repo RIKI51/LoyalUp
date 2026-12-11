@@ -1,5 +1,4 @@
-﻿
-using Microsoft.Data.Sqlite;
+﻿using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
@@ -15,24 +14,46 @@ namespace LoyalUp
         private bool _isOpen = true;
         private const double PanelWidth = 300;
         private int? _selectedCategoryId = null;
+
+        // Фильтр по оценке: от (включительно) и до (не включая)
+        private double? _minRating = null;
+        private double? _maxRating = null;
+
         public ListCompPage()
         {
             InitializeComponent();
 
             LoadCategories();
-            UpdateCompanies();
+
+            // Вызовет ComboType_SelectionChanged -> UpdateCompanies()
+            ComboType.SelectedIndex = 0;
         }
 
 
-        private void SearchBox_TextChanged(object sender,TextChangedEventArgs e)
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             UpdateCompanies();
         }
+
+        private void ComboType_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            switch (ComboType.SelectedIndex)
+            {
+                case 1: _minRating = 0; _maxRating = 7; break; // до 7
+                case 2: _minRating = 7; _maxRating = 8; break; // от 7 до 8
+                case 3: _minRating = 8; _maxRating = null; break; // от 8 и выше
+                default: _minRating = null; _maxRating = null; break; // "Все"
+            }
+
+            UpdateCompanies();
+        }
+
         private readonly List<CompanyCategory> _categories = new List<CompanyCategory>();
 
         private void LoadCategories()
         {
             _categories.Clear();
+
             try
             {
                 using (var connection = Database.GetConnection())
@@ -42,7 +63,8 @@ namespace LoyalUp
                     string sql = @"
                 SELECT category_id, name
                 FROM Categories
-                ORDER BY name";
+                ORDER BY name;
+            ";
 
                     using (var command = new SqliteCommand(sql, connection))
                     using (var reader = command.ExecuteReader())
@@ -117,6 +139,10 @@ namespace LoyalUp
         }
         private void UpdateCompanies()
         {
+            // Защита: событие может сработать до создания элементов
+            if (CompListView == null || SearchBox == null)
+                return;
+
             var list = new List<Company>();
 
             try
@@ -137,41 +163,60 @@ namespace LoyalUp
                             ON c.category_id = cat.category_id
                         WHERE LOWER(c.name) LIKE LOWER(@search)
                             AND (@categoryId IS NULL OR c.category_id = @categoryId)
+                            AND (@minRating IS NULL OR c.overall_rating >= @minRating)
+                            AND (@maxRating IS NULL OR c.overall_rating <  @maxRating)
                         ORDER BY c.overall_rating DESC;
                     ";
 
-                    using (var command = new SqliteCommand(sql, connection))
+                    using (var command =
+                        new SqliteCommand(sql, connection))
                     {
                         string searchText = SearchBox.Text ?? "";
 
                         command.Parameters.AddWithValue("@search", "%" + searchText + "%");
-                        command.Parameters.AddWithValue("@categoryId", (object)_selectedCategoryId ?? DBNull.Value); 
+                        command.Parameters.AddWithValue("@categoryId", (object)_selectedCategoryId ?? DBNull.Value);
+                        command.Parameters.AddWithValue("@minRating", (object)_minRating ?? DBNull.Value);
+                        command.Parameters.AddWithValue("@maxRating", (object)_maxRating ?? DBNull.Value);
 
                         using (var reader = command.ExecuteReader())
                         {
                             while (reader.Read())
                             {
-                                string name = reader["name"]?.ToString() ?? "";
+                                string name =
+                                    reader["name"]?.ToString() ?? "";
 
-                                double rating = reader["overall_rating"] == DBNull.Value ? 0 : Convert.ToDouble(reader["overall_rating"]);
+                                double rating =
+                                    reader["overall_rating"] == DBNull.Value
+                                    ? 0
+                                    : Convert.ToDouble(
+                                        reader["overall_rating"]
+                                    );
 
                                 list.Add(new Company
                                 {
-                                    company_id = Convert.ToInt32(reader["company_id"]),
+                                    company_id = Convert.ToInt32(
+                                        reader["company_id"]
+                                    ),
 
                                     name = name,
 
                                     overall_rating = rating,
 
-                                    Initial = string.IsNullOrEmpty(name) ? "" : name.Substring(0, 1).ToUpper(),
+                                    Initial = string.IsNullOrEmpty(name)
+                                        ? ""
+                                        : name.Substring(0, 1).ToUpper(),
 
                                     RatingText = rating.ToString("0.0"),
 
-                                    Category = reader["Category"] == DBNull.Value ? "" : reader["Category"].ToString(),
+                                    Category = reader["Category"] == DBNull.Value
+                                        ? ""
+                                        : reader["Category"].ToString(),
 
-                                    SizeText = reader["size_class"] == DBNull.Value ? "" : reader["size_class"].ToString(),
+                                    SizeText = reader["size_class"] == DBNull.Value
+                                        ? ""
+                                        : reader["size_class"].ToString(),
 
-                                    LogoPath = FindLogoPath(Convert.ToInt32(reader["company_id"]))
+                                    LogoPath = $"/Res/Логотипы/{Convert.ToInt32(reader["company_id"])}.png"
 
                                 });
                             }
@@ -215,36 +260,8 @@ namespace LoyalUp
 
             HandleButton.Content = _isOpen ? ">" : "<";
         }
-        private string FindLogoPath(int companyId)
-        {
-            string[] extensions = { "png", "jpg", "jpeg" };
 
-            foreach (string extension in extensions)
-            {
-                string uriString = $"pack://application:,,,/Res/Логотипы/{companyId}.{extension}";
-
-                try
-                {
-                    Uri uri = new Uri(uriString, UriKind.Absolute);
-
-                    var resource = Application.GetResourceStream(uri);
-
-                    if (resource != null)
-                    {
-                        resource.Stream.Dispose();
-                        return uriString;
-                    }
-                }
-                catch
-                {
-                    // Проверяем следующее расширение
-                }
-            }
-
-            return null;
-        }
-
-        private void CompListView_SelectionChanged(object sender,SelectionChangedEventArgs e)
+        private void CompListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (CompListView.SelectedItem is Company selectedCompany)
             {
@@ -257,7 +274,6 @@ namespace LoyalUp
             window.Show();
         }
     }
-
 
     public class Company
     {

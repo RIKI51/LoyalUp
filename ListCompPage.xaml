@@ -9,6 +9,102 @@
       FontFamily="Comic Sans MS"
       Title="ListCompPage">
 
+    <Page.Resources>
+
+        <!-- Кнопка-рамка комбобокса -->
+        <ControlTemplate x:Key="ComboToggleTemplate" TargetType="ToggleButton">
+            <Border x:Name="Bd" Background="Transparent"
+                    BorderBrush="Black" BorderThickness="1.5" CornerRadius="24">
+                <Path x:Name="Arrow"
+                      Data="M0,0 L5,5 L10,0"
+                      Stroke="#101B35" StrokeThickness="2"
+                      HorizontalAlignment="Right" VerticalAlignment="Center"
+                      Margin="0,0,18,0"/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF"/>
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Arrow" Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                    <Setter TargetName="Arrow" Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleY="-1"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <!-- Элементы выпадающего списка -->
+        <Style x:Key="RoundComboItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#101B35"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="ItemBd" Background="Transparent"
+                                CornerRadius="10" Margin="6,2"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBd" Property="Background" Value="#E0F7F3"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBd" Property="Background" Value="#BDEFE9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Сам ComboBox -->
+        <Style x:Key="RoundComboStyle" TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#101B35"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource RoundComboItemStyle}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Template="{StaticResource ComboToggleTemplate}"
+                                          Focusable="False" ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay,
+                                                      RelativeSource={RelativeSource TemplatedParent}}"/>
+
+                            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              Margin="18,0,40,0"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"
+                                              IsHitTestVisible="False"/>
+
+                            <Popup IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   Placement="Bottom" AllowsTransparency="True"
+                                   Focusable="False" PopupAnimation="Fade">
+                                <Border MinWidth="{TemplateBinding ActualWidth}"
+                                        MaxHeight="300" Margin="0,6,0,0"
+                                        Background="White"
+                                        BorderBrush="#D1D5DB" BorderThickness="1"
+                                        CornerRadius="16" Padding="0,6">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <StackPanel IsItemsHost="True"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Page.Resources>
+
     <Grid>
         <Grid.Background>
             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -76,6 +172,20 @@
                                IsHitTestVisible="False"/>
                 </Grid>
             </Border>
+
+            <!-- Фильтр по оценке -->
+            <ComboBox Grid.Column="1" Name="ComboType"
+                      Style="{StaticResource RoundComboStyle}"
+                      SelectionChanged="ComboType_SelectionChanged"
+                      Width="170"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Center"
+                      Margin="155,0,0,0">
+                <TextBlock>Все оценки</TextBlock>
+                <TextBlock>до 7</TextBlock>
+                <TextBlock>от 7 до 8</TextBlock>
+                <TextBlock>от 8 и выше</TextBlock>
+            </ComboBox>
         </Grid>
 
         <!-- Список компаний -->
@@ -286,9 +396,9 @@
                     </ControlTemplate>
                 </Button.Template>
 
-                </Button>
+            </Button>
 
-                <Border Grid.Column="1" BorderBrush="#DCE8E8" BorderThickness="1" 
+            <Border Grid.Column="1" BorderBrush="#DCE8E8" BorderThickness="1" 
                     Background="#F8FAFC" CornerRadius="22"  Padding="13" Grid.RowSpan="2">
 
                 <Border.Effect>
