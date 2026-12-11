@@ -273,7 +273,7 @@
 
                             <!-- Аватар -->
                             <Border Grid.Column="0" Width="103" Height="103" CornerRadius="52" Background="#E6EEF5" VerticalAlignment="Center" ClipToBounds="True">
-                                <Image Source="{Binding LogoPath}" Stretch="Uniform" Margin="8"/>
+                                <Image Source="{Binding LogoImage}" Stretch="Uniform" Margin="8"/>
                             </Border>
 
                             <!-- Название и категория -->
