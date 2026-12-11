@@ -71,6 +71,59 @@
             <Setter Property="Padding" Value="20"/>
             <Setter Property="Margin" Value="0,0,0,12"/>
         </Style>
+
+        <!-- Сворачиваемый раздел с маленькой голубой стрелкой -->
+        <Style x:Key="BlueExpander" TargetType="Expander">
+            <Setter Property="IsExpanded" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Expander">
+                        <DockPanel>
+                            <ToggleButton DockPanel.Dock="Top" Cursor="Hand" Focusable="False"
+                                          Content="{TemplateBinding Header}"
+                                          IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                                            <Path x:Name="Arrow" Data="M1,1 L5,5 L9,1"
+                                                  Stroke="#3B82F6" StrokeThickness="2"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  StrokeLineJoin="Round"
+                                                  Width="10" Height="6" Margin="0,2,10,0"
+                                                  VerticalAlignment="Center"
+                                                  RenderTransformOrigin="0.5,0.5">
+                                                <Path.RenderTransform>
+                                                    <RotateTransform Angle="0"/>
+                                                </Path.RenderTransform>
+                                            </Path>
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="False">
+                                                <Setter TargetName="Arrow" Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <RotateTransform Angle="-90"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Arrow" Property="Stroke" Value="#2563EB"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter x:Name="Content" Margin="0,10,0,0" Visibility="Collapsed"/>
+                        </DockPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="True">
+                                <Setter TargetName="Content" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Page.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -122,8 +175,10 @@
 
             <!-- ===== ПЛЮСЫ И МИНУСЫ ===== -->
             <Border Style="{StaticResource Card}">
-                <StackPanel>
-                    <TextBlock Text="Плюсы и минусы" Style="{StaticResource SectionTitle}"/>
+                <Expander Style="{StaticResource BlueExpander}" IsExpanded="False">
+                    <Expander.Header>
+                        <TextBlock Text="Плюсы и минусы" Style="{StaticResource SectionTitle}" Margin="0"/>
+                    </Expander.Header>
                     <StackPanel>
                         <Border Background="#ECFDF5" CornerRadius="6" Padding="14" Margin="0,0,0,10">
                             <StackPanel>
@@ -141,71 +196,79 @@
                             </StackPanel>
                         </Border>
                     </StackPanel>
-                </StackPanel>
+                </Expander>
             </Border>
 
             <!-- ===== УСЛУГИ ЛОЯЛЬНОСТИ ===== -->
             <Border Style="{StaticResource Card}">
-                <StackPanel>
-                    <TextBlock Text="Услуги лояльности" Style="{StaticResource SectionTitle}"/>
-                    <TextBlock x:Name="NoProgramsText" Text="Программ лояльности пока нет."
-                               Style="{StaticResource BodyText}" Visibility="Collapsed"/>
-                    <ItemsControl x:Name="ProgramsList">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1"
-                                        CornerRadius="6" Padding="14" Margin="0,0,0,8">
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding ProgramName}" FontSize="16"
-                                                   FontWeight="SemiBold" Foreground="#4F46E5"/>
-                                        <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyText}">
-                                            <Run Text="Условия: " FontWeight="SemiBold"/>
-                                            <Run Text="{Binding Conditions, Mode=OneWay}"/>
-                                        </TextBlock>
-                                        <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyText}">
-                                            <Run Text="Выгода: " FontWeight="SemiBold"/>
-                                            <Run Text="{Binding Benefit, Mode=OneWay}"/>
-                                        </TextBlock>
-                                        <TextBlock Text="{Binding SourceChecked}" Margin="0,8,0,0"
-                                                   FontSize="12" Foreground="#9CA3AF"
-                                                   TextWrapping="Wrap"/>
-                                    </StackPanel>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </StackPanel>
+                <Expander Style="{StaticResource BlueExpander}" IsExpanded="False">
+                    <Expander.Header>
+                        <TextBlock Text="Услуги лояльности" Style="{StaticResource SectionTitle}" Margin="0"/>
+                    </Expander.Header>
+                    <StackPanel>
+                        <TextBlock x:Name="NoProgramsText" Text="Программ лояльности пока нет."
+                                   Style="{StaticResource BodyText}" Visibility="Collapsed"/>
+                        <ItemsControl x:Name="ProgramsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1"
+                                            CornerRadius="6" Padding="14" Margin="0,0,0,8">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding ProgramName}" FontSize="16"
+                                                       FontWeight="SemiBold" Foreground="#4F46E5"/>
+                                            <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyText}">
+                                                <Run Text="Условия: " FontWeight="SemiBold"/>
+                                                <Run Text="{Binding Conditions, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyText}">
+                                                <Run Text="Выгода: " FontWeight="SemiBold"/>
+                                                <Run Text="{Binding Benefit, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding SourceChecked}" Margin="0,8,0,0"
+                                                       FontSize="12" Foreground="#9CA3AF"
+                                                       TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Expander>
             </Border>
 
             <!-- ===== КОММЕНТАРИИ О НИХ ===== -->
             <Border Style="{StaticResource Card}">
-                <StackPanel>
-                    <TextBlock x:Name="ReviewsTitle" Text="Комментарии"
-                               Style="{StaticResource SectionTitle}"/>
-                    <TextBlock x:Name="NoReviewsText" Text="Отзывов пока нет."
-                               Style="{StaticResource BodyText}" Visibility="Collapsed"/>
-                    <ItemsControl x:Name="ReviewsList">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border BorderBrush="#E5E7EB" BorderThickness="0,0,0,1"
-                                        Padding="0,10,0,12">
-                                    <StackPanel>
-                                        <DockPanel>
-                                            <TextBlock DockPanel.Dock="Right"
-                                                       Text="{Binding RatingText}"
-                                                       FontWeight="Bold" FontSize="14"
-                                                       Foreground="{Binding RatingBrush}"/>
-                                            <TextBlock Text="{Binding Author}" FontWeight="SemiBold"
-                                                       FontSize="14" Foreground="#111827"/>
-                                        </DockPanel>
-                                        <TextBlock Text="{Binding ReviewText}" Margin="0,4,0,0"
-                                                   Style="{StaticResource BodyText}"/>
-                                    </StackPanel>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </StackPanel>
+                <Expander Style="{StaticResource BlueExpander}" IsExpanded="False">
+                    <Expander.Header>
+                        <TextBlock x:Name="ReviewsTitle" Text="Комментарии"
+                                   Style="{StaticResource SectionTitle}" Margin="0"/>
+                    </Expander.Header>
+                    <StackPanel>
+                        <TextBlock x:Name="NoReviewsText" Text="Отзывов пока нет."
+                                   Style="{StaticResource BodyText}" Visibility="Collapsed"/>
+                        <ItemsControl x:Name="ReviewsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#E5E7EB" BorderThickness="0,0,0,1"
+                                            Padding="0,10,0,12">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Right"
+                                                           Text="{Binding RatingText}"
+                                                           FontWeight="Bold" FontSize="14"
+                                                           Foreground="{Binding RatingBrush}"/>
+                                                <TextBlock Text="{Binding Author}" FontWeight="SemiBold"
+                                                           FontSize="14" Foreground="#111827"/>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding ReviewText}" Margin="0,4,0,0"
+                                                       Style="{StaticResource BodyText}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Expander>
             </Border>
 
         </StackPanel>
