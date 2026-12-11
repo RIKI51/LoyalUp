@@ -159,44 +159,6 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Resource Include="Res\Логотипы\10.png" />
-    <Resource Include="Res\Логотипы\11.png" />
-    <Resource Include="Res\Логотипы\12.png" />
-    <Resource Include="Res\Логотипы\13.png" />
-    <Resource Include="Res\Логотипы\14.png" />
-    <Resource Include="Res\Логотипы\15.png" />
-    <Resource Include="Res\Логотипы\16.png" />
-    <Resource Include="Res\Логотипы\17.png" />
-    <Resource Include="Res\Логотипы\18.png" />
-    <Resource Include="Res\Логотипы\19.png" />
-    <Resource Include="Res\Логотипы\21.png" />
-    <Resource Include="Res\Логотипы\22.png" />
-    <Resource Include="Res\Логотипы\23.png" />
-    <Resource Include="Res\Логотипы\24.png" />
-    <Resource Include="Res\Логотипы\25.png" />
-    <Resource Include="Res\Логотипы\26.png" />
-    <Resource Include="Res\Логотипы\27.png" />
-    <Resource Include="Res\Логотипы\28.png" />
-    <Resource Include="Res\Логотипы\29.png" />
-    <Resource Include="Res\Логотипы\30.png" />
-    <Resource Include="Res\Логотипы\31.png" />
-    <Resource Include="Res\Логотипы\32.png" />
-    <Resource Include="Res\Логотипы\33.png" />
-    <Resource Include="Res\Логотипы\34.png" />
-    <Resource Include="Res\Логотипы\35.png" />
-    <Resource Include="Res\Логотипы\36.png" />
-    <Resource Include="Res\Логотипы\37.png" />
-    <Resource Include="Res\Логотипы\38.png" />
-    <Resource Include="Res\Логотипы\39.png" />
-    <Resource Include="Res\Логотипы\4.png" />
-    <Resource Include="Res\Логотипы\40.png" />
-    <Resource Include="Res\Логотипы\5.png" />
-    <Resource Include="Res\Логотипы\6.png" />
-    <Resource Include="Res\Логотипы\7.png" />
-    <Resource Include="Res\Логотипы\9.png" />
-    <Resource Include="Res\Логотипы\1.png" />
-    <Resource Include="Res\Логотипы\2.png" />
-    <Resource Include="Res\Логотипы\3.png" />
     <Resource Include="Res\Лого v2.png" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -221,6 +183,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Res\Логотипы\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

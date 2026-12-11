@@ -275,11 +275,20 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <Button Grid.Column="0" x:Name="HandleButton" Content="&lt;"
-                    Height="42" Width="30" FontSize="25"  VerticalAlignment="Top"
-                    Margin="0,60,0,0" Click="HandleButton_Click" Foreground="#176D69" Background="#BDEFE9" BorderThickness="0"/>
+            <Button Grid.Column="0" x:Name="HandleButton" Content="‹" Width="34" Height="52" FontSize="25" Foreground="#176D69" 
+                    Background="#BDEFE9" BorderThickness="0" VerticalAlignment="Center" Margin="0" Cursor="Hand" Click="HandleButton_Click">
 
-            <Border Grid.Column="1" BorderBrush="#DCE8E8" BorderThickness="1" 
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="12,0,0,12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+
+                </Button>
+
+                <Border Grid.Column="1" BorderBrush="#DCE8E8" BorderThickness="1" 
                     Background="#F8FAFC" CornerRadius="22"  Padding="13" Grid.RowSpan="2">
 
                 <Border.Effect>
@@ -297,7 +306,7 @@
 
                         <StackPanel>
                             <Expander Header="Категории" FontSize="18" FontWeight="SemiBold" Foreground="#183D40"
-                                      IsExpanded="True" Margin="2,5,2,12">
+                                      IsExpanded="False" Margin="2,5,2,12" >
 
                                 <StackPanel Margin="0,8,0,0">
                                     <Border Background="#E0F7F3" CornerRadius="12" Padding="12" Margin="0,0,0,7">

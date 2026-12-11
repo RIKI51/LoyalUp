@@ -33,7 +33,6 @@ namespace LoyalUp
         private void LoadCategories()
         {
             _categories.Clear();
-
             try
             {
                 using (var connection = Database.GetConnection())
@@ -43,8 +42,7 @@ namespace LoyalUp
                     string sql = @"
                 SELECT category_id, name
                 FROM Categories
-                ORDER BY name;
-            ";
+                ORDER BY name";
 
                     using (var command = new SqliteCommand(sql, connection))
                     using (var reader = command.ExecuteReader())
@@ -142,54 +140,38 @@ namespace LoyalUp
                         ORDER BY c.overall_rating DESC;
                     ";
 
-                    using (var command =
-                        new SqliteCommand(sql, connection))
+                    using (var command = new SqliteCommand(sql, connection))
                     {
                         string searchText = SearchBox.Text ?? "";
 
-                        command.Parameters.AddWithValue("@search", "%" + searchText + "%"
-                        );
-                            command.Parameters.AddWithValue("@categoryId", (object)_selectedCategoryId ?? DBNull.Value); 
+                        command.Parameters.AddWithValue("@search", "%" + searchText + "%");
+                        command.Parameters.AddWithValue("@categoryId", (object)_selectedCategoryId ?? DBNull.Value); 
 
                         using (var reader = command.ExecuteReader())
                         {
                             while (reader.Read())
                             {
-                                string name =
-                                    reader["name"]?.ToString() ?? "";
+                                string name = reader["name"]?.ToString() ?? "";
 
-                                double rating =
-                                    reader["overall_rating"] == DBNull.Value
-                                    ? 0
-                                    : Convert.ToDouble(
-                                        reader["overall_rating"]
-                                    );
+                                double rating = reader["overall_rating"] == DBNull.Value ? 0 : Convert.ToDouble(reader["overall_rating"]);
 
                                 list.Add(new Company
                                 {
-                                    company_id = Convert.ToInt32(
-                                        reader["company_id"]
-                                    ),
+                                    company_id = Convert.ToInt32(reader["company_id"]),
 
                                     name = name,
 
                                     overall_rating = rating,
 
-                                    Initial = string.IsNullOrEmpty(name)
-                                        ? ""
-                                        : name.Substring(0, 1).ToUpper(),
+                                    Initial = string.IsNullOrEmpty(name) ? "" : name.Substring(0, 1).ToUpper(),
 
                                     RatingText = rating.ToString("0.0"),
 
-                                    Category = reader["Category"] == DBNull.Value
-                                        ? ""
-                                        : reader["Category"].ToString(),
+                                    Category = reader["Category"] == DBNull.Value ? "" : reader["Category"].ToString(),
 
-                                    SizeText = reader["size_class"] == DBNull.Value
-                                        ? ""
-                                        : reader["size_class"].ToString(),
+                                    SizeText = reader["size_class"] == DBNull.Value ? "" : reader["size_class"].ToString(),
 
-                                    LogoPath = $"/Res/Логотипы/{Convert.ToInt32(reader["company_id"])}.png"
+                                    LogoPath = FindLogoPath(Convert.ToInt32(reader["company_id"]))
 
                                 });
                             }
@@ -233,6 +215,34 @@ namespace LoyalUp
 
             HandleButton.Content = _isOpen ? ">" : "<";
         }
+        private string FindLogoPath(int companyId)
+        {
+            string[] extensions = { "png", "jpg", "jpeg" };
+
+            foreach (string extension in extensions)
+            {
+                string uriString = $"pack://application:,,,/Res/Логотипы/{companyId}.{extension}";
+
+                try
+                {
+                    Uri uri = new Uri(uriString, UriKind.Absolute);
+
+                    var resource = Application.GetResourceStream(uri);
+
+                    if (resource != null)
+                    {
+                        resource.Stream.Dispose();
+                        return uriString;
+                    }
+                }
+                catch
+                {
+                    // Проверяем следующее расширение
+                }
+            }
+
+            return null;
+        }
 
         private void CompListView_SelectionChanged(object sender,SelectionChangedEventArgs e)
         {
@@ -247,6 +257,7 @@ namespace LoyalUp
             window.Show();
         }
     }
+
 
     public class Company
     {
