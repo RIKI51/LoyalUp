@@ -7,9 +7,16 @@
       mc:Ignorable="d" 
       d:DesignHeight="700" d:DesignWidth="800"
       Title="DataCompPage"
-      Background="#F5F6FA"
       FontFamily="Comic Sans MS">
 
+    <Page.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F5F0FF" Offset="0"/>
+            <GradientStop Color="#BDEAF5" Offset="0.5"/>
+            <GradientStop Color="#75DCCF" Offset="1"/>
+        </LinearGradientBrush>
+    </Page.Background>
+    
     <Page.Resources>
         <!-- Кнопка назад -->
         <Style x:Key="BackButton" TargetType="Button">
