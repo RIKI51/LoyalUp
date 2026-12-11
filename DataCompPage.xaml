@@ -136,15 +136,11 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Лого (в БД нет поля с картинкой — показываем первую букву) -->
-                <Border Grid.Column="0" Width="110" Height="110" CornerRadius="12"
-                        Background="#4F46E5" Margin="0,0,16,0">
-                    <TextBlock x:Name="LogoText" Text="?" FontSize="48" FontWeight="Bold"
-                               Foreground="White" HorizontalAlignment="Center"
-                               VerticalAlignment="Center"/>
-                </Border>
+                <Border Grid.Column="0" Width="103" Height="103" CornerRadius="52" Background="#E6EEF5" VerticalAlignment="Center" ClipToBounds="True">
+                    <Image x:Name="CompanyLogoImage" Stretch="Uniform" Margin="8"/>
+                    </Border>
 
-                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0" Padding="20,14">
+                    <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0" Padding="20,14">
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock x:Name="FullNameText" Text="Название полное"
                                    FontSize="24" FontWeight="Bold" Foreground="#111827"

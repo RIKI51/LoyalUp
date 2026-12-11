@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace LoyalUp
 {
@@ -66,9 +67,9 @@ namespace LoyalUp
 
                     string name = Str(r, 0);
                     string legal = Str(r, 1);
+                    CompanyLogoImage.Source = LoadFittedLogo(_companyId);
 
                     FullNameText.Text = string.IsNullOrWhiteSpace(legal) ? name : legal;
-                    LogoText.Text = name.Length > 0 ? name.Substring(0, 1).ToUpper() : "?";
                     SizeText.Text = string.IsNullOrEmpty(Str(r, 2)) ? "" : "Компания: " + Str(r, 2).ToLower();
                     DescriptionText.Text = Str(r, 3);
                     ProsText.Text = Str(r, 4);
@@ -171,6 +172,86 @@ namespace LoyalUp
             if (rating >= 7.5) return new SolidColorBrush(Color.FromRgb(0x05, 0x96, 0x69));
             if (rating >= 5) return new SolidColorBrush(Color.FromRgb(0xD9, 0x77, 0x06));
             return new SolidColorBrush(Color.FromRgb(0xDC, 0x26, 0x26));
+        }
+
+        private ImageSource LoadFittedLogo(int companyId)
+        {
+            string[] extensions = { "png", "jpg", "jpeg" };
+
+            foreach (string extension in extensions)
+            {
+                try
+                {
+                    string path = $"/Res/Логотипы/{companyId}.{extension}";
+                    Uri uri = new Uri(path, UriKind.Relative);
+
+                    var resource = Application.GetResourceStream(uri);
+
+                    if (resource == null)
+                        continue;
+
+                    using (resource.Stream)
+                    {
+                        BitmapFrame frame = BitmapFrame.Create(
+                            resource.Stream,
+                            BitmapCreateOptions.PreservePixelFormat,
+                            BitmapCacheOption.OnLoad);
+
+                        FormatConvertedBitmap bitmap = new FormatConvertedBitmap(
+                            frame,
+                            PixelFormats.Bgra32,
+                            null,
+                            0);
+
+                        int width = bitmap.PixelWidth;
+                        int height = bitmap.PixelHeight;
+                        int stride = width * 4;
+
+                        byte[] pixels = new byte[height * stride];
+                        bitmap.CopyPixels(pixels, stride, 0);
+
+                        int minX = width;
+                        int minY = height;
+                        int maxX = -1;
+                        int maxY = -1;
+
+                        for (int y = 0; y < height; y++)
+                        {
+                            for (int x = 0; x < width; x++)
+                            {
+                                byte alpha = pixels[y * stride + x * 4 + 3];
+
+                                if (alpha > 10)
+                                {
+                                    minX = Math.Min(minX, x);
+                                    minY = Math.Min(minY, y);
+                                    maxX = Math.Max(maxX, x);
+                                    maxY = Math.Max(maxY, y);
+                                }
+                            }
+                        }
+
+                        if (maxX < minX || maxY < minY)
+                            return bitmap;
+
+                        int cropWidth = maxX - minX + 1;
+                        int cropHeight = maxY - minY + 1;
+
+                        CroppedBitmap cropped = new CroppedBitmap(
+                            bitmap,
+                            new Int32Rect(minX, minY, cropWidth, cropHeight));
+
+                        cropped.Freeze();
+                        return cropped;
+                    }
+                }
+                catch
+                {
+
+                }
+            }
+
+            return null;
         }
 
         // Модели
